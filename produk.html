@@ -140,22 +140,22 @@
                     <span style="margin: 0 8px;">/</span>
                     <a href="./index.html#explore-baic" class="font-medium" style="color: #4b5563;">Model BAIC</a>
                     <span style="margin: 0 8px;">/</span>
-                    <span id="prodBreadcrumb" class="text-gray-900 font-semibold">BAIC BJ40 PLUS</span>
+                    <span id="prodBreadcrumb" class="text-gray-900 font-semibold">Memuat...</span>
                 </div>
             </div>
 
             <!-- Top Frameless Static Photo -->
             <div style="margin-bottom: 28px;">
-                <img id="prodMainImg" src="./assets/promo-1.jpg" alt="Foto Promo Produk BAIC" style="width: 100%; height: auto; display: block;" />
+                <img id="prodMainImg" src="" alt="Foto Promo Produk BAIC" style="width: 100%; height: auto; display: none;" />
             </div>
 
             <!-- Unified Product Detail + Description + Specs + Seller (Frameless) -->
             <section style="padding: 8px 0 40px 0;">
                 <div>
-                    <div id="prodPriceOld" class="text-sm text-gray-500 line-through">Rp 735.000.000</div>
-                    <div id="prodPriceNew" class="text-2xl md:text-3xl font-bold text-red-700" style="margin-top: 4px;">Rp 695.000.000</div>
+                    <div id="prodPriceOld" class="text-sm text-gray-500 line-through"></div>
+                    <div id="prodPriceNew" class="text-2xl md:text-3xl font-bold text-red-700" style="margin-top: 4px;"></div>
                 </div>
-                <h1 id="prodTitle" class="text-2xl md:text-3xl font-bold text-gray-900" style="margin-top: 8px; line-height: 1.25;">BAIC BJ40 PLUS</h1>
+                <h1 id="prodTitle" class="text-2xl md:text-3xl font-bold text-gray-900" style="margin-top: 8px; line-height: 1.25;">Memuat produk...</h1>
 
                 <hr style="margin: 28px 0; border: 0; border-top: 1px solid #e5e7eb;" />
 
@@ -282,8 +282,14 @@
       document.getElementById('prodDesc').textContent = item.desc || '';
 
       var mainImg = document.getElementById('prodMainImg');
-      mainImg.src = item.image || item.cardImage || './assets/promo-1.jpg';
-      mainImg.alt = item.name;
+      var imgSrc = item.image || item.cardImage || '';
+      if (imgSrc) {
+        mainImg.src = imgSrc;
+        mainImg.alt = item.name;
+        mainImg.style.display = 'block';
+      } else {
+        mainImg.style.display = 'none';
+      }
 
       var descImgsEl = document.getElementById('prodDescImages');
       if (descImgsEl) {
