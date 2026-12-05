@@ -1,0 +1,1053 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Administrator Panel | BAIC JHL Auto Gading Serpong</title>
+    <link rel="icon" type="image/x-icon" href="./favicon.ico" />
+    <link rel="stylesheet" href="./build/assets/app-CBeIerl4.css" />
+    <style>
+        body {
+            background-color: #f8fafc;
+            color: #111827;
+            font-family: "HarmonyOS Sans", ui-sans-serif, system-ui, sans-serif;
+            margin: 0;
+        }
+        .adm-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            background: #ffffff;
+            border-bottom: 1px solid #e5e7eb;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        .adm-nav-inner {
+            max-width: 1152px;
+            margin: 0 auto;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .adm-container {
+            max-width: 1152px;
+            margin: 0 auto;
+            padding: 92px 20px 64px;
+        }
+        .adm-card {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        }
+        .adm-login-wrap {
+            max-width: 420px;
+            margin: 40px auto;
+        }
+        .adm-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 6px;
+        }
+        .adm-input, .adm-textarea, .adm-select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 10px 12px;
+            font-size: 14px;
+            color: #111827;
+            background: #f9fafb;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            outline: none;
+            font-family: inherit;
+        }
+        .adm-input:focus, .adm-textarea:focus, .adm-select:focus {
+            border-color: #c8102e;
+            background: #ffffff;
+        }
+        .adm-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 10px 16px;
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            border: none;
+            text-decoration: none;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+        .adm-btn-primary {
+            background: #c8102e;
+            color: #ffffff;
+        }
+        .adm-btn-primary:hover {
+            background: #a50d25;
+        }
+        .adm-btn-dark {
+            background: #1a1d21;
+            color: #ffffff;
+        }
+        .adm-btn-dark:hover {
+            background: #000000;
+        }
+        .adm-btn-outline {
+            background: #ffffff;
+            color: #111827;
+            border: 1px solid #d1d5db;
+        }
+        .adm-btn-outline:hover {
+            background: #f3f4f6;
+        }
+        .adm-btn-danger {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+        .adm-btn-danger:hover {
+            background: #fecaca;
+        }
+        .adm-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 12px;
+        }
+        .adm-tab {
+            padding: 10px 18px;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 10px;
+            border: 1px solid #e5e7eb;
+            background: #ffffff;
+            color: #4b5563;
+            cursor: pointer;
+        }
+        .adm-tab.active {
+            background: #c8102e;
+            color: #ffffff;
+            border-color: #c8102e;
+        }
+        .adm-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+        .adm-thumbs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .adm-thumb-item {
+            position: relative;
+            width: 96px;
+            height: 72px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #d1d5db;
+            background: #f3f4f6;
+        }
+        .adm-thumb-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .adm-thumb-remove {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            width: 22px;
+            height: 22px;
+            border-radius: 9999px;
+            background: rgba(17, 24, 39, 0.82);
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            line-height: 22px;
+            text-align: center;
+            padding: 0;
+        }
+        .adm-product-list {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+        .adm-product-item {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .adm-product-img {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            object-fit: cover;
+            background: #f3f4f6;
+            display: block;
+        }
+        .adm-toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 100;
+            background: #111827;
+            color: #ffffff;
+            padding: 12px 18px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 500;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+            display: none;
+        }
+        .adm-toast.error {
+            background: #b91c1c;
+        }
+        .adm-hidden {
+            display: none !important;
+        }
+        .adm-unsaved-badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            color: #92400e;
+            background: #fef3c7;
+            border: 1px solid #fcd34d;
+            padding: 2px 8px;
+            border-radius: 9999px;
+        }
+        .adm-thumb-badge {
+            position: absolute;
+            bottom: 4px;
+            left: 4px;
+            font-size: 10px;
+            font-weight: 700;
+            color: #92400e;
+            background: rgba(254, 243, 199, 0.95);
+            padding: 1px 6px;
+            border-radius: 6px;
+        }
+        @media (max-width: 900px) {
+            .adm-product-list {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+        @media (max-width: 639px) {
+            .adm-grid-2, .adm-product-list {
+                grid-template-columns: 1fr;
+            }
+            .adm-card {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="adm-nav">
+        <div class="adm-nav-inner">
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <a href="./index.html" style="display: inline-flex; align-items: center;">
+                    <img src="./logo.svg" alt="BAIC Logo" style="height: 20px;" />
+                </a>
+                <span style="font-size: 13px; font-weight: 700; color: #c8102e; background: #fef2f2; padding: 4px 10px; border-radius: 9999px;">Administrator</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <a href="./index.html" class="adm-btn adm-btn-outline">Lihat Beranda</a>
+                <button type="button" id="admLogoutBtn" class="adm-btn adm-btn-dark adm-hidden">Keluar</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="adm-container">
+        <!-- Login View -->
+        <section id="admLoginSection" class="adm-login-wrap">
+            <div class="adm-card">
+                <div style="margin-bottom: 18px;">
+                    <span style="font-size: 12px; font-weight: 700; color: #c8102e; text-transform: uppercase; letter-spacing: 0.06em;">Admin Panel BAIC</span>
+                    <h1 style="font-size: 24px; font-weight: 700; color: #111827; margin: 4px 0 6px;">Login Administrator</h1>
+                    <p style="font-size: 14px; color: #4b5563; margin: 0;">Masuk untuk mengelola katalog produk, foto promo, dan profil sales.</p>
+                </div>
+                <form id="admLoginForm" style="display: flex; flex-direction: column; gap: 14px;">
+                    <div>
+                        <label class="adm-label" for="admUser">Username</label>
+                        <input class="adm-input" id="admUser" type="text" autocomplete="username" placeholder="Masukkan username" required />
+                    </div>
+                    <div>
+                        <label class="adm-label" for="admPass">Password</label>
+                        <input class="adm-input" id="admPass" type="password" autocomplete="current-password" placeholder="Masukkan password" required />
+                    </div>
+                    <div id="admLoginError" class="adm-hidden" style="background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; font-size: 13px; padding: 10px 12px; border-radius: 10px;">
+                        Username atau password salah. Gunakan username <strong>media</strong> dan password <strong>media</strong>.
+                    </div>
+                    <button type="submit" class="adm-btn adm-btn-primary" style="width: 100%; padding: 12px 16px; font-size: 14px;">Masuk ke Admin Panel</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Dashboard View -->
+        <section id="admDashboardSection" class="adm-hidden">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px;">
+                <div>
+                    <h1 style="font-size: 26px; font-weight: 700; color: #111827; margin: 0;">Dashboard Administrator</h1>
+                    <p style="font-size: 14px; color: #4b5563; margin: 4px 0 0;">Perubahan data langsung diterapkan ke halaman Beranda dan Detail Produk.</p>
+                </div>
+                <button type="button" id="admResetAllBtn" class="adm-btn adm-btn-outline">Reset Data Default</button>
+            </div>
+
+            <div class="adm-tabs" role="tablist">
+                <button type="button" class="adm-tab active" data-tab="products">Katalog Produk</button>
+                <button type="button" class="adm-tab" data-tab="promos">Foto Promo</button>
+                <button type="button" class="adm-tab" data-tab="seller">Pengaturan Sales</button>
+            </div>
+
+            <!-- TAB 1: KATALOG PRODUK -->
+            <div id="tab-products">
+                <div class="adm-card">
+                    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px;">
+                        <h2 id="prodFormTitle" style="font-size: 18px; font-weight: 700; margin: 0;">Tambah Model Produk Baru</h2>
+                        <button type="button" id="prodFormResetBtn" class="adm-btn adm-btn-outline adm-hidden">Batal Edit / Tambah Baru</button>
+                    </div>
+
+                    <form id="prodForm" style="display: flex; flex-direction: column; gap: 16px;">
+                        <input type="hidden" id="prodEditSlug" value="" />
+
+                        <div class="adm-grid-2">
+                            <div>
+                                <label class="adm-label" for="prodName">Nama Model *</label>
+                                <input class="adm-input" id="prodName" type="text" placeholder="Contoh: BAIC BJ40 PLUS" required />
+                            </div>
+                            <div>
+                                <label class="adm-label" for="prodSeries">Kategori / Series</label>
+                                <input class="adm-input" id="prodSeries" type="text" placeholder="Contoh: BJ Series • 4x4 Off-Road" />
+                            </div>
+                        </div>
+
+                        <div class="adm-grid-2">
+                            <div>
+                                <label class="adm-label" for="prodPriceOld">Harga Asli *</label>
+                                <input class="adm-input" id="prodPriceOld" type="text" placeholder="Contoh: Rp 735.000.000" required />
+                            </div>
+                            <div>
+                                <label class="adm-label" for="prodPriceNew">Harga Promo *</label>
+                                <input class="adm-input" id="prodPriceNew" type="text" placeholder="Contoh: Rp 695.000.000" required />
+                            </div>
+                        </div>
+
+                        <!-- Foto Model -->
+                        <div style="padding: 14px; background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 12px;">
+                            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+                                <label class="adm-label" style="margin: 0;">Foto Model *</label>
+                                <span id="prodImageUnsaved" class="adm-unsaved-badge adm-hidden">Belum disimpan</span>
+                            </div>
+                            <input type="hidden" id="prodImageValue" value="" />
+                            <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+                                <div id="prodImageEmpty" style="width: 180px; height: 112px; border-radius: 10px; border: 1px dashed #d1d5db; background: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #9ca3af; text-align: center; padding: 8px;">Belum ada foto</div>
+                                <img id="prodImagePreview" src="" alt="Preview Foto Model" class="adm-hidden" style="width: 180px; height: 112px; object-fit: cover; border-radius: 10px; border: 1px solid #d1d5db; background: #ffffff;" />
+                                <div style="display: flex; flex-direction: column; gap: 8px;">
+                                    <label class="adm-btn adm-btn-outline" style="font-size: 13px; padding: 9px 14px;">
+                                        Upload Foto Model
+                                        <input type="file" id="prodImageFile" accept="image/*" style="display: none;" />
+                                    </label>
+                                    <span style="font-size: 12px; color: #6b7280;">Pilih file gambar JPG/PNG/WebP dari perangkat Anda.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Deskripsi + Foto Deskripsi -->
+                        <div style="padding: 14px; background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 12px;">
+                            <label class="adm-label" for="prodDescInput">Deskripsi Produk *</label>
+                            <textarea class="adm-textarea" id="prodDescInput" rows="4" placeholder="Tulis deskripsi lengkap produk..." required></textarea>
+
+                            <div style="margin-top: 12px;">
+                                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
+                                    <label class="adm-label" style="margin: 0;">Foto Deskripsi (Opsional, bisa tambah lebih dari 1)</label>
+                                    <span id="prodDescUnsaved" class="adm-unsaved-badge adm-hidden">Belum disimpan</span>
+                                </div>
+                                <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+                                    <label class="adm-btn adm-btn-outline" style="font-size: 12px; padding: 7px 12px;">
+                                        + Upload Foto Deskripsi
+                                        <input type="file" id="prodDescFiles" accept="image/*" multiple style="display: none;" />
+                                    </label>
+                                </div>
+                                <div id="prodDescThumbs" class="adm-thumbs"></div>
+                            </div>
+                        </div>
+
+                        <!-- Spesifikasi + Foto Spesifikasi (format sama seperti Deskripsi) -->
+                        <div style="padding: 14px; background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 12px;">
+                            <label class="adm-label" for="prodSpecsInput">Spesifikasi Produk *</label>
+                            <textarea class="adm-textarea" id="prodSpecsInput" rows="4" placeholder="Tulis spesifikasi lengkap produk..." required></textarea>
+
+                            <div style="margin-top: 12px;">
+                                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
+                                    <label class="adm-label" style="margin: 0;">Foto Spesifikasi (Opsional, bisa tambah lebih dari 1)</label>
+                                    <span id="prodSpecUnsaved" class="adm-unsaved-badge adm-hidden">Belum disimpan</span>
+                                </div>
+                                <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+                                    <label class="adm-btn adm-btn-outline" style="font-size: 12px; padding: 7px 12px;">
+                                        + Upload Foto Spesifikasi
+                                        <input type="file" id="prodSpecFiles" accept="image/*" multiple style="display: none;" />
+                                    </label>
+                                </div>
+                                <div id="prodSpecThumbs" class="adm-thumbs"></div>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; justify-content: flex-end; gap: 10px;">
+                            <button type="submit" id="prodSubmitBtn" class="adm-btn adm-btn-primary" style="padding: 11px 22px; font-size: 14px;">Simpan Model ke Katalog</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div style="margin-top: 28px;">
+                    <h2 style="font-size: 18px; font-weight: 700; margin: 0;">Daftar Katalog Produk (<span id="prodCount">0</span>)</h2>
+                    <div id="prodListGrid" class="adm-product-list"></div>
+                </div>
+            </div>
+
+            <!-- TAB 2: FOTO PROMO -->
+            <div id="tab-promos" class="adm-hidden">
+                <div class="adm-card">
+                    <h2 style="font-size: 18px; font-weight: 700; margin: 0 0 16px;">Tambah Foto Promo</h2>
+                    <p style="font-size: 13px; color: #6b7280; margin: -8px 0 14px;">Foto promo yang diupload otomatis tampil di <strong>BAIC Indonesia Seller</strong> dan <strong>Promo BAIC Gading Serpong</strong>.</p>
+                    <form id="promoForm" style="display: flex; flex-direction: column; gap: 14px;">
+                        <div style="padding: 14px; background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 12px;">
+                            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+                                <label class="adm-label" style="margin: 0;">Foto Promo *</label>
+                                <span id="promoImageUnsaved" class="adm-unsaved-badge adm-hidden">Belum disimpan</span>
+                            </div>
+                            <input type="hidden" id="promoImageValue" value="" />
+                            <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+                                <div id="promoImageEmpty" style="width: 220px; height: 112px; border-radius: 10px; border: 1px dashed #d1d5db; background: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #9ca3af; text-align: center; padding: 8px;">Belum ada foto</div>
+                                <img id="promoImagePreview" src="" alt="Preview Promo" class="adm-hidden" style="width: 220px; height: 112px; object-fit: cover; border-radius: 10px; border: 1px solid #d1d5db; background: #ffffff;" />
+                                <div style="display: flex; flex-direction: column; gap: 8px;">
+                                    <label class="adm-btn adm-btn-outline" style="font-size: 13px; padding: 9px 14px;">
+                                        Upload Foto Promo
+                                        <input type="file" id="promoImageFile" accept="image/*" style="display: none;" />
+                                    </label>
+                                    <span style="font-size: 12px; color: #6b7280;">Pilih file gambar promo dari perangkat Anda.</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="display: flex; justify-content: flex-end;">
+                            <button type="submit" class="adm-btn adm-btn-primary" style="padding: 11px 22px; font-size: 14px;">Tambahkan Foto Promo</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div style="margin-top: 28px;">
+                    <h2 style="font-size: 18px; font-weight: 700; margin: 0;">Daftar Foto Promo Aktif (<span id="promoCount">0</span>)</h2>
+                    <div id="promoListGrid" class="adm-product-list"></div>
+                </div>
+            </div>
+
+            <!-- TAB 3: PENGATURAN SALES -->
+            <div id="tab-seller" class="adm-hidden">
+                <div class="adm-card">
+                    <h2 style="font-size: 18px; font-weight: 700; margin: 0 0 16px;">Pengaturan Profil &amp; Kontak Sales</h2>
+                    <form id="sellerForm" style="display: flex; flex-direction: column; gap: 16px;">
+                        <div class="adm-grid-2">
+                            <div>
+                                <label class="adm-label" for="sellerName">Nama Sales *</label>
+                                <input class="adm-input" id="sellerName" type="text" placeholder="Contoh: Seller Resmi BAIC" required />
+                            </div>
+                            <div>
+                                <label class="adm-label" for="sellerDealer">Nama Dealer</label>
+                                <input class="adm-input" id="sellerDealer" type="text" placeholder="Contoh: BAIC JHL Auto Gading Serpong" />
+                            </div>
+                        </div>
+
+                        <div class="adm-grid-2">
+                            <div>
+                                <label class="adm-label" for="sellerWa">Nomor WhatsApp Sales *</label>
+                                <input class="adm-input" id="sellerWa" type="text" placeholder="Contoh: 6285711118543 atau 085711118543" required />
+                            </div>
+                            <div>
+                                <label class="adm-label" for="sellerPhoneDisplay">Tampilan Nomor Kontak / Telepon *</label>
+                                <input class="adm-input" id="sellerPhoneDisplay" type="text" placeholder="Contoh: +62 857-1111-8543" required />
+                            </div>
+                        </div>
+
+                        <div style="padding: 14px; background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 12px;">
+                            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+                                <label class="adm-label" style="margin: 0;">Foto Sales *</label>
+                                <span id="sellerPhotoUnsaved" class="adm-unsaved-badge adm-hidden">Belum disimpan</span>
+                            </div>
+                            <input type="hidden" id="sellerPhotoValue" value="./assets/sales-baic-bali.svg" />
+                            <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+                                <img id="sellerPhotoPreview" src="./assets/sales-baic-bali.svg" alt="Preview Foto Sales" style="width: 120px; height: 120px; object-fit: cover; border-radius: 12px; border: 1px solid #d1d5db; background: #ffffff;" />
+                                <div style="display: flex; flex-direction: column; gap: 8px;">
+                                    <label class="adm-btn adm-btn-outline" style="font-size: 13px; padding: 9px 14px;">
+                                        Upload Foto Sales
+                                        <input type="file" id="sellerPhotoFile" accept="image/*" style="display: none;" />
+                                    </label>
+                                    <span style="font-size: 12px; color: #6b7280;">Pilih foto sales dari perangkat Anda.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; justify-content: flex-end;">
+                            <button type="submit" class="adm-btn adm-btn-primary" style="padding: 11px 22px; font-size: 14px;">Simpan Pengaturan Sales</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="admToast" class="adm-toast" role="status" aria-live="polite"></div>
+
+    <script src="./assets/baic-store.js"></script>
+    <script>
+    (function () {
+        var loginSection = document.getElementById('admLoginSection');
+        var dashboardSection = document.getElementById('admDashboardSection');
+        var logoutBtn = document.getElementById('admLogoutBtn');
+        var loginForm = document.getElementById('admLoginForm');
+        var loginError = document.getElementById('admLoginError');
+        var toastEl = document.getElementById('admToast');
+        var toastTimer = null;
+
+        var descImagesState = [];
+        var specImagesState = [];
+
+        function showToast(msg, isError) {
+            if (!toastEl) return;
+            toastEl.textContent = msg;
+            toastEl.className = 'adm-toast' + (isError ? ' error' : '');
+            toastEl.style.display = 'block';
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(function () {
+                toastEl.style.display = 'none';
+            }, 3200);
+        }
+
+        function syncAuthUI() {
+            var loggedIn = BAICStore.isAdminLoggedIn();
+            loginSection.classList.toggle('adm-hidden', loggedIn);
+            dashboardSection.classList.toggle('adm-hidden', !loggedIn);
+            logoutBtn.classList.toggle('adm-hidden', !loggedIn);
+            if (loggedIn) {
+                var grid = document.getElementById('prodListGrid');
+                if (grid) grid.innerHTML = '<p style="font-size:14px;color:#6b7280;">Memuat data dari Supabase...</p>';
+                BAICStore.syncFromRemote(function (err) {
+                    if (err) {
+                        showToast('Gagal memuat data dari Supabase: ' + err.message, true);
+                        return;
+                    }
+                    renderProductsList();
+                    renderPromosList();
+                    loadSellerForm();
+                });
+            }
+        }
+
+        loginForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var u = document.getElementById('admUser').value;
+            var p = document.getElementById('admPass').value;
+            if (BAICStore.loginAdmin(u, p)) {
+                loginError.classList.add('adm-hidden');
+                syncAuthUI();
+                showToast('Login berhasil. Selamat datang, media!');
+            } else {
+                loginError.classList.remove('adm-hidden');
+            }
+        });
+
+        logoutBtn.addEventListener('click', function () {
+            BAICStore.logoutAdmin();
+            document.getElementById('admPass').value = '';
+            syncAuthUI();
+            showToast('Anda telah keluar dari Admin Panel.');
+        });
+
+        // Tabs
+        document.querySelectorAll('.adm-tab').forEach(function (tabBtn) {
+            tabBtn.addEventListener('click', function () {
+                var target = tabBtn.getAttribute('data-tab');
+                document.querySelectorAll('.adm-tab').forEach(function (b) {
+                    b.classList.toggle('active', b === tabBtn);
+                });
+                ['products', 'promos', 'seller'].forEach(function (name) {
+                    var el = document.getElementById('tab-' + name);
+                    if (el) el.classList.toggle('adm-hidden', name !== target);
+                });
+            });
+        });
+
+        // Reset All
+        document.getElementById('admResetAllBtn').addEventListener('click', function () {
+            if (!confirm('Kembalikan semua katalog, foto promo, dan profil sales ke pengaturan awal?')) return;
+            BAICStore.resetAllRemote().then(function (res) {
+                if (!res.ok) return showToast(res.error, true);
+                resetProductForm();
+                renderProductsList();
+                renderPromosList();
+                loadSellerForm();
+                showToast('Semua data dikembalikan ke default di Supabase.');
+            });
+        });
+
+        // --- DRAFT / UNSAVED UPLOADED PHOTOS ---
+        var DRAFT_KEY = 'baic_admin_unsaved_drafts_v1';
+        var draftState = {
+            prodImage: null,
+            descImages: null,
+            specImages: null,
+            promoImage: null,
+            sellerPhoto: null
+        };
+
+        function loadDrafts() {
+            try {
+                var raw = localStorage.getItem(DRAFT_KEY);
+                if (raw) {
+                    var parsed = JSON.parse(raw);
+                    draftState = Object.assign(draftState, parsed || {});
+                }
+            } catch (e) {}
+        }
+
+        function saveDrafts() {
+            try {
+                localStorage.setItem(DRAFT_KEY, JSON.stringify(draftState));
+            } catch (e) {}
+        }
+
+        function setUnsavedBadge(id, show) {
+            var el = document.getElementById(id);
+            if (el) el.classList.toggle('adm-hidden', !show);
+        }
+
+        loadDrafts();
+
+        // --- PRODUCT MANAGEMENT ---
+        var prodImageValue = document.getElementById('prodImageValue');
+        var prodImagePreview = document.getElementById('prodImagePreview');
+        var prodImageEmpty = document.getElementById('prodImageEmpty');
+        var prodImageFile = document.getElementById('prodImageFile');
+
+        function setProdImagePreview(src) {
+            var val = (src || '').trim();
+            prodImageValue.value = val;
+            if (val) {
+                prodImagePreview.src = val;
+                prodImagePreview.classList.remove('adm-hidden');
+                if (prodImageEmpty) prodImageEmpty.classList.add('adm-hidden');
+            } else {
+                prodImagePreview.src = '';
+                prodImagePreview.classList.add('adm-hidden');
+                if (prodImageEmpty) prodImageEmpty.classList.remove('adm-hidden');
+            }
+        }
+
+        prodImageFile.addEventListener('change', function (e) {
+            var file = e.target.files && e.target.files[0];
+            if (!file) return;
+            BAICStore.compressImageFile(file, 1000, 0.78, function (err, dataUrl) {
+                if (err) return showToast(err, true);
+                setProdImagePreview(dataUrl);
+                draftState.prodImage = dataUrl;
+                saveDrafts();
+                setUnsavedBadge('prodImageUnsaved', true);
+                showToast('Foto model diupload (belum disimpan).');
+            });
+            e.target.value = '';
+        });
+
+        function renderThumbList(containerId, arr, isUnsaved) {
+            var el = document.getElementById(containerId);
+            el.innerHTML = '';
+            arr.forEach(function (src, idx) {
+                var box = document.createElement('div');
+                box.className = 'adm-thumb-item';
+                var img = document.createElement('img');
+                img.src = src;
+                img.alt = 'Foto ' + (idx + 1);
+                var rm = document.createElement('button');
+                rm.type = 'button';
+                rm.className = 'adm-thumb-remove';
+                rm.textContent = '×';
+                rm.title = 'Hapus foto';
+                rm.addEventListener('click', function () {
+                    arr.splice(idx, 1);
+                    if (containerId === 'prodDescThumbs') {
+                        draftState.descImages = arr.slice();
+                        setUnsavedBadge('prodDescUnsaved', arr.length > 0);
+                    } else {
+                        draftState.specImages = arr.slice();
+                        setUnsavedBadge('prodSpecUnsaved', arr.length > 0);
+                    }
+                    saveDrafts();
+                    renderThumbList(containerId, arr, isUnsaved);
+                });
+                box.appendChild(img);
+                box.appendChild(rm);
+                if (isUnsaved) {
+                    var b = document.createElement('span');
+                    b.className = 'adm-thumb-badge';
+                    b.textContent = 'Draft';
+                    box.appendChild(b);
+                }
+                el.appendChild(box);
+            });
+        }
+
+        document.getElementById('prodDescFiles').addEventListener('change', function (e) {
+            var files = Array.prototype.slice.call(e.target.files || []);
+            files.forEach(function (file) {
+                BAICStore.compressImageFile(file, 960, 0.76, function (err, dataUrl) {
+                    if (err) return showToast(err, true);
+                    descImagesState.push(dataUrl);
+                    draftState.descImages = descImagesState.slice();
+                    saveDrafts();
+                    setUnsavedBadge('prodDescUnsaved', true);
+                    renderThumbList('prodDescThumbs', descImagesState, true);
+                    showToast('Foto deskripsi diupload (belum disimpan).');
+                });
+            });
+            e.target.value = '';
+        });
+
+        document.getElementById('prodSpecFiles').addEventListener('change', function (e) {
+            var files = Array.prototype.slice.call(e.target.files || []);
+            files.forEach(function (file) {
+                BAICStore.compressImageFile(file, 960, 0.76, function (err, dataUrl) {
+                    if (err) return showToast(err, true);
+                    specImagesState.push(dataUrl);
+                    draftState.specImages = specImagesState.slice();
+                    saveDrafts();
+                    setUnsavedBadge('prodSpecUnsaved', true);
+                    renderThumbList('prodSpecThumbs', specImagesState, true);
+                    showToast('Foto spesifikasi diupload (belum disimpan).');
+                });
+            });
+            e.target.value = '';
+        });
+
+        function resetProductForm() {
+            document.getElementById('prodEditSlug').value = '';
+            document.getElementById('prodName').value = '';
+            document.getElementById('prodSeries').value = '';
+            document.getElementById('prodPriceOld').value = '';
+            document.getElementById('prodPriceNew').value = '';
+            setProdImagePreview('');
+            document.getElementById('prodDescInput').value = '';
+            document.getElementById('prodSpecsInput').value = '';
+            descImagesState = [];
+            specImagesState = [];
+            draftState.prodImage = null;
+            draftState.descImages = null;
+            draftState.specImages = null;
+            saveDrafts();
+            setUnsavedBadge('prodImageUnsaved', false);
+            setUnsavedBadge('prodDescUnsaved', false);
+            setUnsavedBadge('prodSpecUnsaved', false);
+            renderThumbList('prodDescThumbs', descImagesState, false);
+            renderThumbList('prodSpecThumbs', specImagesState, false);
+            document.getElementById('prodFormTitle').textContent = 'Tambah Model Produk Baru';
+            document.getElementById('prodSubmitBtn').textContent = 'Simpan Model ke Katalog';
+            document.getElementById('prodFormResetBtn').classList.add('adm-hidden');
+        }
+
+        function applyProductDraftsIfAny() {
+            if (draftState.prodImage) {
+                setProdImagePreview(draftState.prodImage);
+                setUnsavedBadge('prodImageUnsaved', true);
+            }
+            if (Array.isArray(draftState.descImages) && draftState.descImages.length > 0) {
+                descImagesState = draftState.descImages.slice();
+                setUnsavedBadge('prodDescUnsaved', true);
+                renderThumbList('prodDescThumbs', descImagesState, true);
+            }
+            if (Array.isArray(draftState.specImages) && draftState.specImages.length > 0) {
+                specImagesState = draftState.specImages.slice();
+                setUnsavedBadge('prodSpecUnsaved', true);
+                renderThumbList('prodSpecThumbs', specImagesState, true);
+            }
+        }
+
+        document.getElementById('prodFormResetBtn').addEventListener('click', resetProductForm);
+
+        document.getElementById('prodForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            var products = BAICStore.getProducts();
+            var editSlug = document.getElementById('prodEditSlug').value.trim();
+            var name = document.getElementById('prodName').value.trim();
+            var series = document.getElementById('prodSeries').value.trim() || 'BAIC Series';
+            var priceOld = document.getElementById('prodPriceOld').value.trim();
+            var priceNew = document.getElementById('prodPriceNew').value.trim();
+            var image = prodImageValue.value.trim();
+            if (!image) return showToast('Upload foto model terlebih dahulu.', true);
+            var desc = document.getElementById('prodDescInput').value.trim();
+            var specsRaw = document.getElementById('prodSpecsInput').value.trim();
+            var specs = specsRaw.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+
+            var slug = editSlug || BAICStore.slugify(name);
+            if (!editSlug && products[slug]) {
+                slug = slug + '-' + Date.now().toString().slice(-4);
+            }
+
+            var prev = products[slug] || {};
+            var productObj = {
+                slug: slug,
+                name: name,
+                series: series,
+                priceOld: priceOld,
+                priceNew: priceNew,
+                desc: desc,
+                cardDesc: desc.length > 96 ? (desc.slice(0, 93) + '...') : desc,
+                specs: specs,
+                image: image,
+                cardImage: editSlug ? (prev.cardImage && prev.image === image ? prev.cardImage : image) : image,
+                descImages: descImagesState.slice(),
+                specImages: specImagesState.slice()
+            };
+
+            var submitBtn = document.getElementById('prodSubmitBtn');
+            submitBtn.disabled = true;
+            BAICStore.saveProductRemote(productObj).then(function (res) {
+                submitBtn.disabled = false;
+                if (!res.ok) return showToast(res.error, true);
+                resetProductForm();
+                renderProductsList();
+                showToast(editSlug ? 'Perubahan model disimpan ke Supabase!' : 'Model baru ditambahkan ke Supabase!');
+            });
+        });
+
+        function renderProductsList() {
+            var products = BAICStore.getProducts();
+            var keys = Object.keys(products);
+            document.getElementById('prodCount').textContent = keys.length;
+            var grid = document.getElementById('prodListGrid');
+            grid.innerHTML = '';
+
+            keys.forEach(function (slug) {
+                var p = products[slug];
+                var card = document.createElement('div');
+                card.className = 'adm-product-item';
+                var imgSrc = p.image || p.cardImage || './assets/promo-1.jpg';
+                var dCount = (p.descImages && p.descImages.length) || 0;
+                var sCount = (p.specImages && p.specImages.length) || 0;
+
+                card.innerHTML =
+                    '<img class="adm-product-img" src="' + imgSrc + '" alt="' + p.name.replace(/"/g, '&quot;') + '" />' +
+                    '<div style="padding: 14px; display: flex; flex-direction: column; flex: 1; gap: 6px;">' +
+                        '<span style="font-size: 11px; font-weight: 700; color: #c8102e; text-transform: uppercase;">' + (p.series || 'BAIC') + '</span>' +
+                        '<h3 style="font-size: 16px; font-weight: 700; margin: 0; color: #111827;">' + p.name + '</h3>' +
+                        '<div style="font-size: 12px; color: #9ca3af; text-decoration: line-through;">' + p.priceOld + '</div>' +
+                        '<div style="font-size: 15px; font-weight: 700; color: #c8102e;">' + p.priceNew + '</div>' +
+                        '<div style="font-size: 12px; color: #4b5563; margin-top: 2px;">' +
+                            'Foto deskripsi: <strong>' + dCount + '</strong> &bull; Foto spesifikasi: <strong>' + sCount + '</strong>' +
+                        '</div>' +
+                        '<div style="margin-top: auto; padding-top: 10px; display: flex; gap: 6px; flex-wrap: wrap;">' +
+                            '<a href="./produk.html?model=' + encodeURIComponent(slug) + '" class="adm-btn adm-btn-outline" style="padding: 6px 10px; font-size: 12px;">Lihat</a>' +
+                            '<button type="button" class="adm-btn adm-btn-dark adm-edit-prod" style="padding: 6px 10px; font-size: 12px;">Edit</button>' +
+                            '<button type="button" class="adm-btn adm-btn-danger adm-del-prod" style="padding: 6px 10px; font-size: 12px;">Hapus</button>' +
+                        '</div>' +
+                    '</div>';
+
+                card.querySelector('.adm-edit-prod').addEventListener('click', function () {
+                    document.getElementById('prodEditSlug').value = slug;
+                    document.getElementById('prodName').value = p.name || '';
+                    document.getElementById('prodSeries').value = p.series || '';
+                    document.getElementById('prodPriceOld').value = p.priceOld || '';
+                    document.getElementById('prodPriceNew').value = p.priceNew || '';
+                    setProdImagePreview(p.image || p.cardImage || '');
+                    document.getElementById('prodDescInput').value = p.desc || '';
+                    document.getElementById('prodSpecsInput').value = (p.specs || []).join('\n');
+                    descImagesState = (p.descImages || []).slice();
+                    specImagesState = (p.specImages || []).slice();
+                    draftState.prodImage = null;
+                    draftState.descImages = null;
+                    draftState.specImages = null;
+                    saveDrafts();
+                    setUnsavedBadge('prodImageUnsaved', false);
+                    setUnsavedBadge('prodDescUnsaved', false);
+                    setUnsavedBadge('prodSpecUnsaved', false);
+                    renderThumbList('prodDescThumbs', descImagesState, false);
+                    renderThumbList('prodSpecThumbs', specImagesState, false);
+                    document.getElementById('prodFormTitle').textContent = 'Edit Model: ' + p.name;
+                    document.getElementById('prodSubmitBtn').textContent = 'Simpan Perubahan';
+                    document.getElementById('prodFormResetBtn').classList.remove('adm-hidden');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+
+                card.querySelector('.adm-del-prod').addEventListener('click', function () {
+                    if (!confirm('Hapus model "' + p.name + '" dari katalog?')) return;
+                    BAICStore.deleteProductRemote(slug).then(function (res) {
+                        if (!res.ok) return showToast(res.error, true);
+                        renderProductsList();
+                        showToast('Model "' + p.name + '" dihapus dari Supabase.');
+                    });
+                });
+
+                grid.appendChild(card);
+            });
+        }
+
+        // --- PROMO MANAGEMENT ---
+        var promoImageValue = document.getElementById('promoImageValue');
+        var promoImagePreview = document.getElementById('promoImagePreview');
+        var promoImageEmpty = document.getElementById('promoImageEmpty');
+        var promoImageFile = document.getElementById('promoImageFile');
+
+        function setPromoImagePreview(src) {
+            var val = (src || '').trim();
+            promoImageValue.value = val;
+            if (val) {
+                promoImagePreview.src = val;
+                promoImagePreview.classList.remove('adm-hidden');
+                if (promoImageEmpty) promoImageEmpty.classList.add('adm-hidden');
+            } else {
+                promoImagePreview.src = '';
+                promoImagePreview.classList.add('adm-hidden');
+                if (promoImageEmpty) promoImageEmpty.classList.remove('adm-hidden');
+            }
+        }
+
+        if (draftState.promoImage) {
+            setPromoImagePreview(draftState.promoImage);
+            setUnsavedBadge('promoImageUnsaved', true);
+        }
+
+        promoImageFile.addEventListener('change', function (e) {
+            var file = e.target.files && e.target.files[0];
+            if (!file) return;
+            BAICStore.compressImageFile(file, 1200, 0.78, function (err, dataUrl) {
+                if (err) return showToast(err, true);
+                setPromoImagePreview(dataUrl);
+                draftState.promoImage = dataUrl;
+                saveDrafts();
+                setUnsavedBadge('promoImageUnsaved', true);
+                showToast('Foto promo diupload (belum disimpan).');
+            });
+            e.target.value = '';
+        });
+
+        document.getElementById('promoForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            var image = promoImageValue.value.trim();
+            if (!image) return showToast('Upload foto promo terlebih dahulu.', true);
+
+            var newPromo = {
+                id: 'promo-' + Date.now(),
+                title: 'Foto Promo BAIC',
+                image: image,
+                placement: 'both'
+            };
+            BAICStore.addPromoRemote(newPromo).then(function (res) {
+                if (!res.ok) return showToast(res.error, true);
+                setPromoImagePreview('');
+                draftState.promoImage = null;
+                saveDrafts();
+                setUnsavedBadge('promoImageUnsaved', false);
+                renderPromosList();
+                showToast('Foto promo ditambahkan ke Supabase!');
+            });
+        });
+
+        function renderPromosList() {
+            var promos = BAICStore.getPromos();
+            document.getElementById('promoCount').textContent = promos.length;
+            var grid = document.getElementById('promoListGrid');
+            grid.innerHTML = '';
+
+            promos.forEach(function (pr, idx) {
+                var card = document.createElement('div');
+                card.className = 'adm-product-item';
+                card.innerHTML =
+                    '<img class="adm-product-img" src="' + pr.image + '" alt="Foto Promo ' + (idx + 1) + '" />' +
+                    '<div style="padding: 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px;">' +
+                        '<span style="font-size: 13px; font-weight: 600; color: #374151;">Foto Promo #' + (idx + 1) + '</span>' +
+                        '<button type="button" class="adm-btn adm-btn-danger adm-del-promo" style="padding: 6px 12px; font-size: 12px;">Hapus Promo</button>' +
+                    '</div>';
+
+                card.querySelector('.adm-del-promo').addEventListener('click', function () {
+                    BAICStore.deletePromoRemote(pr.id).then(function (res) {
+                        if (!res.ok) return showToast(res.error, true);
+                        renderPromosList();
+                        showToast('Foto promo dihapus dari Supabase.');
+                    });
+                });
+                grid.appendChild(card);
+            });
+        }
+
+        // --- SELLER SETTINGS ---
+        var sellerPhotoValue = document.getElementById('sellerPhotoValue');
+        var sellerPhotoPreview = document.getElementById('sellerPhotoPreview');
+        var sellerPhotoFile = document.getElementById('sellerPhotoFile');
+
+        sellerPhotoFile.addEventListener('change', function (e) {
+            var file = e.target.files && e.target.files[0];
+            if (!file) return;
+            BAICStore.compressImageFile(file, 640, 0.8, function (err, dataUrl) {
+                if (err) return showToast(err, true);
+                sellerPhotoValue.value = dataUrl;
+                sellerPhotoPreview.src = dataUrl;
+                draftState.sellerPhoto = dataUrl;
+                saveDrafts();
+                setUnsavedBadge('sellerPhotoUnsaved', true);
+                showToast('Foto sales diupload (belum disimpan).');
+            });
+            e.target.value = '';
+        });
+
+        function loadSellerForm() {
+            var s = BAICStore.getSeller();
+            document.getElementById('sellerName').value = s.name || '';
+            document.getElementById('sellerDealer').value = s.dealer || '';
+            document.getElementById('sellerWa').value = s.whatsapp || '';
+            document.getElementById('sellerPhoneDisplay').value = s.phoneDisplay || '';
+            if (draftState.sellerPhoto) {
+                sellerPhotoValue.value = draftState.sellerPhoto;
+                sellerPhotoPreview.src = draftState.sellerPhoto;
+                setUnsavedBadge('sellerPhotoUnsaved', true);
+            } else {
+                sellerPhotoValue.value = s.photo || './assets/sales-baic-bali.svg';
+                sellerPhotoPreview.src = s.photo || './assets/sales-baic-bali.svg';
+                setUnsavedBadge('sellerPhotoUnsaved', false);
+            }
+        }
+
+        document.getElementById('sellerForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            var seller = {
+                name: document.getElementById('sellerName').value.trim() || 'Seller Resmi BAIC',
+                dealer: document.getElementById('sellerDealer').value.trim() || 'BAIC JHL Auto Gading Serpong',
+                whatsapp: BAICStore.normalizeWa(document.getElementById('sellerWa').value.trim()),
+                phoneDisplay: document.getElementById('sellerPhoneDisplay').value.trim() || '+62 857-1111-8543',
+                photo: sellerPhotoValue.value.trim() || './assets/sales-baic-bali.svg'
+            };
+            BAICStore.saveSellerRemote(seller).then(function (res) {
+                if (!res.ok) return showToast(res.error, true);
+                draftState.sellerPhoto = null;
+                saveDrafts();
+                setUnsavedBadge('sellerPhotoUnsaved', false);
+                showToast('Pengaturan sales disimpan ke Supabase!');
+            });
+        });
+
+        applyProductDraftsIfAny();
+        syncAuthUI();
+    })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Detail Produk | BAIC JHL Auto Gading Serpong</title>
+    <link rel="icon" href="./favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="./build/assets/app-CBeIerl4.css" />
+    <style>
+        .bg-red-700 { background-color: #b91c1c !important; }
+        .hover\:bg-red-800:hover, .hover\:bg-red-700:hover { background-color: #991b1b !important; }
+        .text-red-700 { color: #b91c1c !important; }
+        #baicMainNav {
+            background-color: #c8102e !important;
+            color: #ffffff !important;
+        }
+        #baicMainNav img[src*="logo.svg"] {
+            filter: brightness(0) invert(1);
+        }
+        #baicMainNav .max-w-6xl ul > li > a,
+        #baicMainNav button[aria-label],
+        #baicMainNav > .max-w-6xl svg {
+            color: #ffffff !important;
+        }
+        #baicMainNav .max-w-6xl ul > li > a:hover {
+            color: #ffd6d6 !important;
+        }
+        #baicMainNav a.border {
+            border-color: rgba(255, 255, 255, 0.85) !important;
+            color: #ffffff !important;
+        }
+        #baicMainNav a.border:hover {
+            background-color: #ffffff !important;
+            color: #c8102e !important;
+        }
+        #baic-mobile-drawer { position: absolute; top: 100%; left: 0; right: 0; z-index: 60; }
+        .baic-top-menu a { white-space: nowrap; }
+        html { scroll-behavior: smooth; }
+        #prodSpecs li {
+            list-style-type: disc;
+        }
+        .prod-seller-wrap {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            padding-top: 8px;
+        }
+        .prod-seller-photo {
+            width: 192px;
+            flex-shrink: 0;
+        }
+        .prod-seller-info {
+            flex: 1;
+            text-align: left;
+        }
+        .prod-seller-btns {
+            margin-top: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: flex-start;
+        }
+        @media (max-width: 639px) {
+            .prod-seller-wrap {
+                flex-direction: column;
+            }
+            .prod-seller-photo {
+                width: 176px;
+            }
+            .prod-seller-info {
+                text-align: center;
+            }
+            .prod-seller-btns {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body class="font-sans antialiased bg-white text-gray-900">
+    <!-- Red BAIC Header -->
+    <nav id="baicMainNav" class="fixed top-0 left-0 right-0 items-center py-4 z-50 transition-all duration-300 shadow-md">
+        <div class="max-w-6xl md:px-6 px-5 m-auto flex justify-between items-center">
+            <div class="hidden md:flex items-center gap-5">
+                <a href="./index.html">
+                    <img class="h-5" src="./logo.svg" alt="Logo BAIC" />
+                </a>
+                <ul class="baic-top-menu flex gap-4 tracking-wide items-center text-sm">
+                    <li><a href="./index.html#baic-poster-strip" class="flex items-center py-2">Beranda</a></li>
+                    <li><a href="./index.html#explore-baic" class="flex items-center py-2">Model</a></li>
+                    <li><a href="./index.html#hubungi-seller" class="flex items-center py-2">Hubungi Seller</a></li>
+                    <li><a href="./index.html#promo-gading-serpong" class="flex items-center py-2">Promo</a></li>
+                    <li><a href="./index.html#about-us" class="flex items-center py-2">About Us</a></li>
+                    <li><a href="./index.html#lokasi-map" class="flex items-center py-2">Lokasi</a></li>
+                    <li><a href="./admin.html" class="flex items-center py-2 font-semibold">Administrator</a></li>
+                </ul>
+            </div>
+            <div class="md:hidden">
+                <a href="./index.html">
+                    <img class="h-4" src="./logo.svg" alt="Logo BAIC" />
+                </a>
+            </div>
+            <div class="hidden md:flex items-center gap-3">
+                <a href="https://wa.me/6285711118543?text=Halo%20BAIC%20JHL%20Auto%20Gading%20Serpong,%20saya%20ingin%20Book%20a%20Test%20Drive" target="_blank" rel="noopener noreferrer" class="py-2.5 px-5 text-sm font-medium rounded-xl transition-all whitespace-nowrap inline-flex items-center justify-center gap-2 capitalize border">
+                    Book a Test Drive
+                </a>
+                <a href="https://wa.me/6285711118543?text=Halo%20BAIC%20JHL%20Auto%20Gading%20Serpong,%20minta%20Price%20List%20BAIC%20Gading%20Serpong" target="_blank" rel="noopener noreferrer" class="py-2.5 px-5 text-sm font-medium rounded-xl transition-all whitespace-nowrap inline-flex items-center justify-center gap-2 capitalize border">
+                    Request Price List
+                </a>
+            </div>
+            <div class="flex items-center gap-2 md:hidden">
+                <button type="button" id="baicMobileMenuBtn" aria-label="Toggle navigation menu" class="p-2 transition-all cursor-pointer">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div id="baic-mobile-drawer" class="hidden md:hidden bg-white border-t border-gray-200 px-5 py-4 space-y-3 shadow-lg">
+            <a href="./index.html#baic-poster-strip" class="block text-sm font-medium text-gray-900 py-2 border-b border-gray-100">Beranda</a>
+            <a href="./index.html#explore-baic" class="block text-sm font-medium text-gray-900 py-2 border-b border-gray-100">Model &amp; Harga</a>
+            <a href="./index.html#hubungi-seller" class="block text-sm font-medium text-gray-900 py-2 border-b border-gray-100">Hubungi Seller</a>
+            <a href="./index.html#promo-gading-serpong" class="block text-sm font-medium text-gray-900 py-2 border-b border-gray-100">Promo</a>
+            <a href="./index.html#about-us" class="block text-sm font-medium text-gray-900 py-2 border-b border-gray-100">About Us</a>
+            <a href="./index.html#lokasi-map" class="block text-sm font-medium text-gray-900 py-2 border-b border-gray-100">Lokasi &amp; Map</a>
+            <a href="./admin.html" class="block text-sm font-semibold text-red-700 py-2 border-b border-gray-100">Administrator</a>
+            <a href="https://wa.me/6285711118543?text=Halo%20BAIC%20JHL%20Auto%20Gading%20Serpong,%20saya%20ingin%20Book%20a%20Test%20Drive" target="_blank" class="block text-center py-2.5 px-4 text-sm font-semibold rounded-xl" style="background-color:#1a1d21;color:#ffffff !important;">Book a Test Drive</a>
+            <a href="https://wa.me/6285711118543?text=Halo%20BAIC%20JHL%20Auto%20Gading%20Serpong,%20minta%20Price%20List" target="_blank" class="block text-center py-2.5 px-4 text-sm font-semibold rounded-xl" style="background-color:#c8102e;color:#ffffff !important;">Request Price List</a>
+        </div>
+    </nav>
+
+    <!-- Main Article-Style Product Detail Page -->
+    <main style="padding-top: 88px; padding-bottom: 56px;">
+        <article class="max-w-6xl mx-auto px-5 md:px-6">
+            <!-- Breadcrumb -->
+            <div class="flex flex-wrap items-center justify-between gap-3 text-sm text-gray-500" style="margin-bottom: 20px;">
+                <div>
+                    <a href="./index.html" class="font-medium" style="color: #4b5563;">Beranda</a>
+                    <span style="margin: 0 8px;">/</span>
+                    <a href="./index.html#explore-baic" class="font-medium" style="color: #4b5563;">Model BAIC</a>
+                    <span style="margin: 0 8px;">/</span>
+                    <span id="prodBreadcrumb" class="text-gray-900 font-semibold">BAIC BJ40 PLUS</span>
+                </div>
+            </div>
+
+            <!-- Top Frameless Static Photo -->
+            <div style="margin-bottom: 28px;">
+                <img id="prodMainImg" src="./assets/promo-1.jpg" alt="Foto Promo Produk BAIC" style="width: 100%; height: auto; display: block;" />
+            </div>
+
+            <!-- Unified Product Detail + Description + Specs + Seller (Frameless) -->
+            <section style="padding: 8px 0 40px 0;">
+                <div>
+                    <div id="prodPriceOld" class="text-sm text-gray-500 line-through">Rp 735.000.000</div>
+                    <div id="prodPriceNew" class="text-2xl md:text-3xl font-bold text-red-700" style="margin-top: 4px;">Rp 695.000.000</div>
+                </div>
+                <h1 id="prodTitle" class="text-2xl md:text-3xl font-bold text-gray-900" style="margin-top: 8px; line-height: 1.25;">BAIC BJ40 PLUS</h1>
+
+                <hr style="margin: 28px 0; border: 0; border-top: 1px solid #e5e7eb;" />
+
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-900" style="margin-bottom: 12px;">Deskripsi Produk</h2>
+                <p id="prodDesc" class="text-sm md:text-base text-gray-700" style="line-height: 1.7; max-width: 68ch; margin-bottom: 20px;"></p>
+                <div id="prodDescImages" style="display: flex; flex-direction: column; gap: 16px; margin-bottom: 28px;"></div>
+
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-900" style="margin-bottom: 12px;">Spesifikasi Produk</h2>
+                <p id="prodSpecs" class="text-sm md:text-base text-gray-700" style="line-height: 1.7; max-width: 68ch; margin-bottom: 20px; white-space: pre-line;"></p>
+                <div id="prodSpecImages" style="display: flex; flex-direction: column; gap: 16px; margin-bottom: 28px;"></div>
+
+                <hr style="margin: 32px 0; border: 0; border-top: 1px solid #e5e7eb;" />
+
+                <!-- Integrated Hubungi Seller inside Detail Produk -->
+                <div class="prod-seller-wrap">
+                    <div class="prod-seller-photo overflow-hidden rounded-xl border border-gray-100">
+                        <img id="prodSellerPhoto" src="./assets/sales-baic-bali.svg" alt="Foto Seller Resmi BAIC JHL Auto Gading Serpong" class="w-full h-auto object-cover block" />
+                    </div>
+                    <div class="prod-seller-info">
+                        <span class="text-xs font-semibold text-red-700 uppercase tracking-wider">Konsultasi &amp; Pemesanan</span>
+                        <h2 id="prodSellerTitle" class="text-2xl md:text-3xl font-bold text-gray-900" style="margin-top: 4px;">Hubungi Seller Resmi BAIC</h2>
+                        <p class="text-sm text-gray-600" style="line-height: 1.65; margin-top: 8px;">Konsultasikan simulasi kredit, ketersediaan warna, dan jadwal test drive langsung bersama sales consultant resmi <strong id="prodSellerDealer">BAIC JHL Auto Gading Serpong</strong>.</p>
+                        <div class="text-sm text-gray-800 space-y-1.5" style="margin-top: 16px;">
+                            <div><strong>Nomor WhatsApp:</strong> <a id="prodSellerWaText" href="https://wa.me/6285711118543" target="_blank" rel="noopener noreferrer" class="text-red-700 font-semibold">+62 857-1111-8543</a></div>
+                            <div><strong>Nomor Telepon:</strong> <a id="prodSellerPhoneText" href="tel:+6285711118543" class="text-gray-900 font-semibold">+62 857-1111-8543</a></div>
+                        </div>
+                        <div class="prod-seller-btns">
+                            <a id="prodWaBtn" href="https://wa.me/6285711118543" target="_blank" rel="noopener noreferrer" class="py-3 px-5 rounded-xl text-white text-sm font-semibold inline-flex items-center gap-2 transition-colors" style="background-color: #128C7E;" onmouseover="this.style.backgroundColor='#075E54'" onmouseout="this.style.backgroundColor='#128C7E'">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" /><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" /></svg>
+                                Chat WhatsApp
+                            </a>
+                            <a id="prodSellerTelBtn" href="tel:+6285711118543" class="py-3 px-5 rounded-xl bg-black hover:bg-red-700 text-white text-sm font-semibold inline-flex items-center gap-2 transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
+                                Hubungi Telepon
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Related Models Catalog (Frameless, Homepage Card Standard) -->
+            <section style="padding-top: 40px; border-top: 1px solid #e5e7eb;">
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-900" style="margin-bottom: 24px;">Lihat Model BAIC Lainnya</h2>
+                <div id="prodOthers" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </section>
+        </article>
+    </main>
+
+    <!-- Footer -->
+    <footer id="footer-dealer" class="pt-10 bg-neutral-900 overflow-x-hidden">
+        <div class="flex md:px-8 px-5 justify-between max-w-6xl m-auto pb-4">
+            <img width="100" src="./logo.png" alt="Logo BAIC" />
+        </div>
+        <div class="max-w-6xl md:px-8 px-5 m-auto">
+            <hr class="border border-red-800" />
+        </div>
+        <div class="grid md:px-8 px-5 mt-8 gap-y-6 md:gap-y-4 grid-cols-2 md:grid-cols-3 max-w-6xl m-auto">
+            <div class="flex flex-col space-y-2">
+                <h3 class="text-white text-base font-semibold mb-2">Company</h3>
+                <a href="./index.html#about-us" class="text-gray-300 text-sm hover:text-white transition-all">About Us</a>
+            </div>
+            <div class="flex flex-col space-y-2">
+                <h3 class="text-white text-base font-semibold mb-2">Dealer</h3>
+                <a href="https://maps.google.com/?q=BAIC+JHL+Auto+Gading+Serpong,+Jl.+Gading+Serpong+Boulevard+Barat+No.8,+Kelapa+Dua,+Tangerang" target="_blank" rel="noopener noreferrer" class="text-gray-300 text-sm hover:text-white transition-all">Find Dealer</a>
+            </div>
+            <div class="flex flex-col space-y-2">
+                <h3 class="text-white text-base font-semibold mb-2">Social Media</h3>
+                <div class="flex items-center gap-4">
+                    <span class="inline-block text-white" title="Instagram"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></span>
+                    <span class="inline-block text-white" title="Facebook"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></span>
+                    <span class="inline-block text-white" title="TikTok"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" /></svg></span>
+                    <span class="inline-block text-white" title="YouTube"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg></span>
+                    <span class="inline-block text-white" title="LinkedIn"><svg fill="currentColor" width="24px" height="24px" viewBox="-2 -2 24 24" xmlns="http://www.w3.org/2000/svg"><path d='M15 11.13v3.697h-2.143v-3.45c0-.866-.31-1.457-1.086-1.457-.592 0-.945.398-1.1.784-.056.138-.071.33-.071.522v3.601H8.456s.029-5.842 0-6.447H10.6v.913l-.014.021h.014v-.02c.285-.44.793-1.066 1.932-1.066 1.41 0 2.468.922 2.468 2.902zM6.213 5.271C5.48 5.271 5 5.753 5 6.385c0 .62.466 1.115 1.185 1.115h.014c.748 0 1.213-.496 1.213-1.115-.014-.632-.465-1.114-1.199-1.114zm-1.086 9.556h2.144V8.38H5.127v6.447z'/><path d='M4 2a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H4zm0-2h12a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4z'/></svg></span>
+                </div>
+            </div>
+        </div>
+        <div class="flex md:px-8 px-5 flex-wrap gap-y-4 mt-10 mb-10 text-white justify-between max-w-6xl m-auto">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 w-full">
+                <div class="flex-shrink-0 flex items-center justify-center">
+                    <img class="h-20 w-auto" width="185" height="80" loading="lazy" src="./logo.png" alt="Logo BAIC" />
+                </div>
+                <a href="https://maps.google.com/?q=BAIC+JHL+Auto+Gading+Serpong,+Jl.+Gading+Serpong+Boulevard+Barat+No.8,+Kelapa+Dua,+Tangerang" target="_blank" rel="noopener noreferrer" class="space-y-1 transition-all sm:pl-6 flex flex-col justify-center">
+                    <p class="font-semibold text-sm uppercase tracking-wide">BAIC JHL AUTO GADING SERPONG</p>
+                    <p class="text-sm leading-relaxed max-w-sm">
+                        Jl. Gading Serpong Boulevard Barat No.8, Pakulonan Barat, Kecamatan Kelapa Dua, Kabupaten Tangerang, Banten 15810<br/>Telp / WhatsApp: +62 857-1111-8543
+                    </p>
+                </a>
+            </div>
+        </div>
+        <div class="py-4 text-center bg-white">
+            <p class="text-sm">&copy; 2026 BAIC INDONESIA — BAIC JHL AUTO GADING SERPONG.</p>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/6285711118543" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="Chat WhatsApp BAIC JHL Auto Gading Serpong" style="position: fixed; bottom: 20px; right: 20px; z-index: 999; width: 56px; height: 56px; border-radius: 9999px; background-color: #128C7E; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25); transition: transform 0.2s ease, background-color 0.2s ease;" onmouseover="this.style.transform='scale(1.08)';this.style.backgroundColor='#075E54'" onmouseout="this.style.transform='scale(1)';this.style.backgroundColor='#128C7E'">
+        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block;"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" /><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" /></svg>
+    </a>
+
+    <script src="./assets/baic-store.js"></script>
+    <script>
+    (function() {
+      function renderProductPage() {
+      var products = window.BAICStore ? BAICStore.getProducts() : {};
+      var seller = window.BAICStore ? BAICStore.getSeller() : {
+        name: 'Seller Resmi BAIC',
+        photo: './assets/sales-baic-bali.svg',
+        whatsapp: '6285711118543',
+        phoneDisplay: '+62 857-1111-8543',
+        dealer: 'BAIC JHL Auto Gading Serpong'
+      };
+
+      var keys = Object.keys(products);
+      var params = new URLSearchParams(window.location.search);
+      var slug = params.get('model') || (keys[0] || 'bj40-plus');
+      var item = products[slug] || products[keys[0]];
+      if (!item) return;
+
+      document.title = item.name + ' | ' + seller.dealer;
+      document.getElementById('prodBreadcrumb').textContent = item.name;
+      document.getElementById('prodTitle').textContent = item.name;
+      document.getElementById('prodPriceOld').textContent = item.priceOld || '';
+      document.getElementById('prodPriceNew').textContent = item.priceNew || '';
+      document.getElementById('prodDesc').textContent = item.desc || '';
+
+      var mainImg = document.getElementById('prodMainImg');
+      mainImg.src = item.image || item.cardImage || './assets/promo-1.jpg';
+      mainImg.alt = item.name;
+
+      var descImgsEl = document.getElementById('prodDescImages');
+      if (descImgsEl) {
+        descImgsEl.innerHTML = '';
+        var dImgs = item.descImages || [];
+        if (dImgs.length === 0) {
+          descImgsEl.style.display = 'none';
+        } else {
+          descImgsEl.style.display = 'flex';
+          dImgs.forEach(function(src, idx) {
+            var img = document.createElement('img');
+            img.src = src;
+            img.alt = item.name + ' - Foto Deskripsi ' + (idx + 1);
+            img.style.cssText = 'width: 100%; height: auto; display: block;';
+            descImgsEl.appendChild(img);
+          });
+        }
+      }
+
+      var specsEl = document.getElementById('prodSpecs');
+      if (specsEl) {
+        specsEl.textContent = Array.isArray(item.specs) ? item.specs.join('\n') : (item.specs || '');
+      }
+
+      var specImgsEl = document.getElementById('prodSpecImages');
+      if (specImgsEl) {
+        specImgsEl.innerHTML = '';
+        var sImgs = item.specImages || [];
+        if (sImgs.length === 0) {
+          specImgsEl.style.display = 'none';
+        } else {
+          specImgsEl.style.display = 'flex';
+          sImgs.forEach(function(src, idx) {
+            var img = document.createElement('img');
+            img.src = src;
+            img.alt = item.name + ' - Foto Spesifikasi ' + (idx + 1);
+            img.style.cssText = 'width: 100%; height: auto; display: block;';
+            specImgsEl.appendChild(img);
+          });
+        }
+      }
+
+      // Sync Seller Info
+      var waNum = window.BAICStore ? BAICStore.normalizeWa(seller.whatsapp) : '6285711118543';
+      var telUrl = 'tel:+' + waNum;
+      var sellerPhotoEl = document.getElementById('prodSellerPhoto');
+      if (sellerPhotoEl && seller.photo) sellerPhotoEl.src = seller.photo;
+      var sellerTitleEl = document.getElementById('prodSellerTitle');
+      if (sellerTitleEl && seller.name) sellerTitleEl.textContent = seller.name;
+      var sellerDealerEl = document.getElementById('prodSellerDealer');
+      if (sellerDealerEl && seller.dealer) sellerDealerEl.textContent = seller.dealer;
+      var sellerWaText = document.getElementById('prodSellerWaText');
+      if (sellerWaText) {
+        sellerWaText.textContent = seller.phoneDisplay;
+        sellerWaText.href = 'https://wa.me/' + waNum;
+      }
+      var sellerPhoneText = document.getElementById('prodSellerPhoneText');
+      if (sellerPhoneText) {
+        sellerPhoneText.textContent = seller.phoneDisplay;
+        sellerPhoneText.href = telUrl;
+      }
+      var sellerTelBtn = document.getElementById('prodSellerTelBtn');
+      if (sellerTelBtn) sellerTelBtn.href = telUrl;
+      if (waNum !== '6285711118543') {
+        document.querySelectorAll('a[href*="wa.me/6285711118543"]').forEach(function(a) {
+          a.href = a.href.replace('wa.me/6285711118543', 'wa.me/' + waNum);
+        });
+        document.querySelectorAll('a[href*="tel:+6285711118543"]').forEach(function(a) {
+          a.href = telUrl;
+          if (a.textContent.indexOf('857-1111-8543') !== -1) a.textContent = seller.phoneDisplay;
+        });
+      }
+
+      var waUrl = 'https://wa.me/' + waNum + '?text=' + encodeURIComponent('Halo ' + seller.name + ' (' + seller.dealer + '), saya tertarik dengan unit ' + item.name + ' (' + item.priceNew + ')');
+      document.getElementById('prodWaBtn').href = waUrl;
+
+      var othersEl = document.getElementById('prodOthers');
+      othersEl.innerHTML = '';
+      keys.forEach(function(key) {
+        if (key === slug) return;
+        var p = products[key];
+        var card = document.createElement('div');
+        card.className = 'border border-gray-200 rounded-2xl overflow-hidden bg-white shadow-sm flex flex-col';
+        var waLink = 'https://wa.me/' + waNum + '?text=' + encodeURIComponent('Halo ' + seller.dealer + ', info promo ' + p.name);
+        var thumbSrc = p.image || p.cardImage || './assets/promo-1.jpg';
+        var shortDesc = (p.desc || '').length > 92 ? p.desc.slice(0, 92) + '...' : (p.desc || '');
+        card.innerHTML =
+          '<a href="./produk.html?model=' + encodeURIComponent(key) + '" class="block bg-gray-50 overflow-hidden" style="aspect-ratio: 4 / 5;">' +
+            '<img src="' + thumbSrc + '" alt="' + p.name.replace(/"/g, '&quot;') + '" class="w-full h-full object-cover" />' +
+          '</a>' +
+          '<div class="p-5 flex-1 flex flex-col">' +
+            '<span class="text-xs font-semibold text-red-700 uppercase tracking-wider">' + (p.series || 'BAIC Series') + '</span>' +
+            '<h3 class="text-lg font-bold text-gray-900 mt-1"><a href="./produk.html?model=' + encodeURIComponent(key) + '" class="hover:text-red-700">' + p.name + '</a></h3>' +
+            '<p class="text-sm text-gray-600 mt-1 mb-4">' + shortDesc + '</p>' +
+            '<div class="mt-auto flex items-center justify-between gap-3 pt-3 border-t border-gray-100">' +
+              '<div>' +
+                '<div class="text-xs text-gray-400 line-through">' + (p.priceOld || '') + '</div>' +
+                '<div class="text-base font-bold text-red-700">' + (p.priceNew || '') + '</div>' +
+              '</div>' +
+              '<a href="' + waLink + '" target="_blank" rel="noopener noreferrer" class="py-2 px-4 bg-black hover:bg-red-700 text-white text-xs font-semibold rounded-lg transition-colors">Tanya Promo</a>' +
+            '</div>' +
+          '</div>';
+        othersEl.appendChild(card);
+      });
+      }
+
+      if (window.BAICStore && BAICStore.syncFromRemote) {
+        BAICStore.syncFromRemote(function(err) {
+          if (!err) renderProductPage();
+        });
+      }
+
+      var mobileBtn = document.getElementById('baicMobileMenuBtn');
+      var drawer = document.getElementById('baic-mobile-drawer');
+      if (mobileBtn && drawer) {
+        mobileBtn.addEventListener('click', function() {
+          drawer.classList.toggle('hidden');
+        });
+      }
+    })();
+    </script>
+</body>
+
+</html>

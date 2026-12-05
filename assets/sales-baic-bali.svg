@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="724" height="960" viewBox="0 0 724 960">
+  <defs>
+    <linearGradient id="sbg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f1f5f9"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+  </defs>
+  <rect width="724" height="960" rx="16" fill="url(#sbg)"/>
+  <rect x="0" y="0" width="724" height="110" fill="#9b111e"/>
+  <text x="362" y="68" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="800">SALES EXECUTIVE BAIC</text>
+  <!-- Person Silhouette -->
+  <circle cx="362" cy="340" r="120" fill="#64748b"/>
+  <circle cx="362" cy="315" r="78" fill="#e2e8f0"/>
+  <path d="M162 670 C162 520, 562 520, 562 670 L562 720 L162 720 Z" fill="#1e293b"/>
+  <polygon points="332,545 392,545 375,650 349,650" fill="#9b111e"/>
+  <rect x="192" y="135" width="340" height="40" rx="20" fill="#e2e8f0"/>
+  <text x="362" y="162" text-anchor="middle" fill="#334155" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700">[DUMMY FOTO SALES]</text>
+  <rect x="40" y="745" width="644" height="175" rx="14" fill="#ffffff"/>
+  <text x="362" y="798" text-anchor="middle" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="800">Konsultasi Sales Resmi BAIC</text>
+  <text x="362" y="844" text-anchor="middle" fill="#475569" font-family="Inter, Arial, sans-serif" font-size="22">BAIC JHL Auto Gading Serpong</text>
+  <text x="362" y="890" text-anchor="middle" fill="#9b111e" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700">Telp / WA: +62 857-1111-8543</text>
+</svg>
