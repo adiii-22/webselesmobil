@@ -113,6 +113,72 @@
             transform: translateY(-3px);
             box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
         }
+        /* White Loading Screen */
+        #baicPageLoader {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+        }
+        #baicPageLoader.is-done {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .baic-loader-spinner {
+            width: 34px;
+            height: 34px;
+            border: 3px solid #f3f4f6;
+            border-top-color: #c8102e;
+            border-radius: 9999px;
+            animation: baicSpin 0.75s linear infinite;
+        }
+        @keyframes baicSpin {
+            to { transform: rotate(360deg); }
+        }
+        /* Smooth Reveal Animations for Photos & Text */
+        @keyframes baicRevealUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes baicPhotoReveal {
+            from {
+                opacity: 0;
+                transform: scale(0.98) translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        .baic-reveal {
+            opacity: 0;
+            animation: baicRevealUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .baic-photo-reveal {
+            opacity: 0;
+            animation: baicPhotoReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .baic-loader-spinner { animation: none; }
+            .baic-reveal, .baic-photo-reveal {
+                opacity: 1;
+                animation: none;
+                transform: none;
+            }
+        }
     </style>
     <style>
         [x-cloak] {
@@ -168,6 +234,11 @@
 
     
 
+
+    <div id="baicPageLoader" aria-label="Memuat halaman">
+        <img src="./logo.svg" alt="BAIC" style="height: 22px; width: auto;" />
+        <div class="baic-loader-spinner"></div>
+    </div>
 
     <div class="min-h-screen bg-white">
         <!-- Page Content -->
@@ -669,6 +740,15 @@ src="https://www.facebook.com/tr?id=2153484815187234&ev=PageView&noscript=1"
   }
 
     // Dynamic sync from BAICStore (Supabase)
+  var loaderEl = document.getElementById('baicPageLoader');
+  var loaderClosed = false;
+  function hidePageLoader() {
+    if (loaderClosed || !loaderEl) return;
+    loaderClosed = true;
+    loaderEl.classList.add('is-done');
+  }
+  setTimeout(hidePageLoader, 4000);
+
   if (window.BAICStore) {
     function renderFromStore() {
       var seller = BAICStore.getSeller();
@@ -726,7 +806,8 @@ src="https://www.facebook.com/tr?id=2153484815187234&ev=PageView&noscript=1"
         var img = document.createElement('img');
         img.src = pr.image;
         img.alt = pr.title || ('Promo BAIC Indonesia ' + (idx + 1));
-        img.style.cssText = 'width: 100%; height: auto; display: block;';
+        img.className = 'baic-photo-reveal';
+        img.style.cssText = 'width: 100%; height: auto; display: block; animation-delay: ' + (idx * 90) + 'ms;';
         topPromosEl.appendChild(img);
       });
     }
@@ -737,7 +818,8 @@ src="https://www.facebook.com/tr?id=2153484815187234&ev=PageView&noscript=1"
         var img = document.createElement('img');
         img.src = pr.image;
         img.alt = pr.title || ('Promo BAIC Gading Serpong ' + (idx + 1));
-        img.style.cssText = 'width: 100%; height: auto; display: block;';
+        img.className = 'baic-photo-reveal';
+        img.style.cssText = 'width: 100%; height: auto; display: block; animation-delay: ' + (idx * 90) + 'ms;';
         bottomPromosEl.appendChild(img);
       });
     }
@@ -764,13 +846,14 @@ src="https://www.facebook.com/tr?id=2153484815187234&ev=PageView&noscript=1"
           return tb - ta;
         }).slice(0, 4);
 
-        latestKeys.forEach(function(slug) {
+        latestKeys.forEach(function(slug, idx) {
           var p = products[slug];
           var cardImg = p.cardImage || p.image || './assets/baic-poster-bj40.jpg';
           var a = document.createElement('a');
           a.href = './produk.html?model=' + encodeURIComponent(slug);
-          a.className = 'group relative block overflow-hidden rounded-lg bg-neutral-900 shadow-sm';
+          a.className = 'group relative block overflow-hidden rounded-lg bg-neutral-900 shadow-sm baic-photo-reveal';
           a.style.aspectRatio = '4 / 5';
+          a.style.animationDelay = (idx * 75) + 'ms';
           a.innerHTML =
             '<img src="' + cardImg + '" alt="' + (p.name || '').replace(/"/g, '&quot;') + '" class="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />' +
             '<div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.88) 100%);"></div>' +
@@ -792,10 +875,11 @@ src="https://www.facebook.com/tr?id=2153484815187234&ev=PageView&noscript=1"
       } else {
         gridEl.style.display = 'grid';
       }
-      productKeys.forEach(function(slug) {
+      productKeys.forEach(function(slug, idx) {
         var p = products[slug];
         var card = document.createElement('div');
-        card.className = 'baic-model-card border border-gray-200 rounded-2xl overflow-hidden bg-white shadow-sm flex flex-col cursor-pointer';
+        card.className = 'baic-model-card border border-gray-200 rounded-2xl overflow-hidden bg-white shadow-sm flex flex-col cursor-pointer baic-reveal';
+        card.style.animationDelay = (idx * 70) + 'ms';
         card.setAttribute('data-slug', slug);
         var cardImg = p.cardImage || p.image || './assets/baic-poster-bj40.jpg';
         var shortDesc = p.cardDesc || (p.desc && p.desc.length > 96 ? p.desc.slice(0, 93) + '...' : (p.desc || ''));
@@ -828,7 +912,14 @@ src="https://www.facebook.com/tr?id=2153484815187234&ev=PageView&noscript=1"
     }
     BAICStore.syncFromRemote(function(err) {
       if (!err) renderFromStore();
+      document.querySelectorAll('#explore-baic h2, #explore-baic p, #hubungi-seller .bg-white, #about-us h2, #about-us p, #lokasi-map h2').forEach(function(el, i) {
+        el.classList.add('baic-reveal');
+        el.style.animationDelay = (Math.min(i, 6) * 60) + 'ms';
+      });
+      hidePageLoader();
     });
+  } else {
+    hidePageLoader();
   }
 })();
 </script>

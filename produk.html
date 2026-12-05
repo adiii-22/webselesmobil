@@ -75,10 +75,79 @@
                 justify-content: center;
             }
         }
+        /* White Loading Screen */
+        #baicPageLoader {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+        }
+        #baicPageLoader.is-done {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .baic-loader-spinner {
+            width: 34px;
+            height: 34px;
+            border: 3px solid #f3f4f6;
+            border-top-color: #c8102e;
+            border-radius: 9999px;
+            animation: baicSpin 0.75s linear infinite;
+        }
+        @keyframes baicSpin {
+            to { transform: rotate(360deg); }
+        }
+        @keyframes baicRevealUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes baicPhotoReveal {
+            from {
+                opacity: 0;
+                transform: scale(0.98) translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        .baic-reveal {
+            opacity: 0;
+            animation: baicRevealUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .baic-photo-reveal {
+            opacity: 0;
+            animation: baicPhotoReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .baic-loader-spinner { animation: none; }
+            .baic-reveal, .baic-photo-reveal {
+                opacity: 1;
+                animation: none;
+                transform: none;
+            }
+        }
     </style>
 </head>
 
 <body class="font-sans antialiased bg-white text-gray-900">
+    <div id="baicPageLoader" aria-label="Memuat halaman">
+        <img src="./logo.svg" alt="BAIC" style="height: 22px; width: auto;" />
+        <div class="baic-loader-spinner"></div>
+    </div>
     <!-- Red BAIC Header -->
     <nav id="baicMainNav" class="fixed top-0 left-0 right-0 items-center py-4 z-50 transition-all duration-300 shadow-md">
         <div class="max-w-6xl md:px-6 px-5 m-auto flex justify-between items-center">
@@ -286,10 +355,16 @@
       if (imgSrc) {
         mainImg.src = imgSrc;
         mainImg.alt = item.name;
+        mainImg.className = 'baic-photo-reveal';
         mainImg.style.display = 'block';
       } else {
         mainImg.style.display = 'none';
       }
+
+      document.getElementById('prodTitle').classList.add('baic-reveal');
+      document.getElementById('prodPriceNew').classList.add('baic-reveal');
+      document.getElementById('prodDesc').classList.add('baic-reveal');
+      document.getElementById('prodSpecs').classList.add('baic-reveal');
 
       var descImgsEl = document.getElementById('prodDescImages');
       if (descImgsEl) {
@@ -303,7 +378,8 @@
             var img = document.createElement('img');
             img.src = src;
             img.alt = item.name + ' - Foto Deskripsi ' + (idx + 1);
-            img.style.cssText = 'width: 100%; height: auto; display: block;';
+            img.className = 'baic-photo-reveal';
+            img.style.cssText = 'width: 100%; height: auto; display: block; animation-delay: ' + (idx * 80) + 'ms;';
             descImgsEl.appendChild(img);
           });
         }
@@ -326,7 +402,8 @@
             var img = document.createElement('img');
             img.src = src;
             img.alt = item.name + ' - Foto Spesifikasi ' + (idx + 1);
-            img.style.cssText = 'width: 100%; height: auto; display: block;';
+            img.className = 'baic-photo-reveal';
+            img.style.cssText = 'width: 100%; height: auto; display: block; animation-delay: ' + (idx * 80) + 'ms;';
             specImgsEl.appendChild(img);
           });
         }
@@ -368,11 +445,12 @@
 
       var othersEl = document.getElementById('prodOthers');
       othersEl.innerHTML = '';
-      keys.forEach(function(key) {
+      keys.forEach(function(key, idx) {
         if (key === slug) return;
         var p = products[key];
         var card = document.createElement('div');
-        card.className = 'border border-gray-200 rounded-2xl overflow-hidden bg-white shadow-sm flex flex-col';
+        card.className = 'border border-gray-200 rounded-2xl overflow-hidden bg-white shadow-sm flex flex-col baic-reveal';
+        card.style.animationDelay = (idx * 70) + 'ms';
         var waLink = 'https://wa.me/' + waNum + '?text=' + encodeURIComponent('Halo ' + seller.dealer + ', info promo ' + p.name);
         var thumbSrc = p.image || p.cardImage || './assets/promo-1.jpg';
         var shortDesc = (p.desc || '').length > 92 ? p.desc.slice(0, 92) + '...' : (p.desc || '');
@@ -396,10 +474,22 @@
       });
       }
 
+      var loaderEl = document.getElementById('baicPageLoader');
+      var loaderClosed = false;
+      function hidePageLoader() {
+        if (loaderClosed || !loaderEl) return;
+        loaderClosed = true;
+        loaderEl.classList.add('is-done');
+      }
+      setTimeout(hidePageLoader, 4000);
+
       if (window.BAICStore && BAICStore.syncFromRemote) {
         BAICStore.syncFromRemote(function(err) {
           if (!err) renderProductPage();
+          hidePageLoader();
         });
+      } else {
+        hidePageLoader();
       }
 
       var mobileBtn = document.getElementById('baicMobileMenuBtn');
